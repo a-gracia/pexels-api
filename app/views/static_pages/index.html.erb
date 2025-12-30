@@ -1,0 +1,17 @@
+<h1>Pexels API</h1>
+<p>Enter the collection ID</p>
+
+<%= form_with data: { turbo: false } do |f| %>
+
+<%= f.label "id" %>
+<%= f.text_field "id"%>
+<%= f.submit "Submit" %>
+<% end %>
+
+<% if @content%>
+    <h1>Media</h1>
+    <% @content.each do |image| %>
+        <%= image_tag(image.src["tiny"]) %>
+    <% end %>
+<% end %>
+
